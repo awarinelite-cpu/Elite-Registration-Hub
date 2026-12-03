@@ -116,7 +116,7 @@
 	const titleOf = (id) => forms.find((f) => f.id === id)?.title ?? id;
 
 	let showAllActions = $state(false);
-	let showAllCols = $state(false);
+	let showAllCols = $state(true);
 	const who = $derived(session.name || 'Elite User');
 	let notes = $state([]);
 	let noteCount = $state(null);
@@ -215,27 +215,6 @@
 			<a href="/admin/notes" class="stat s-note"><span class="st-ic o">{@render ic('note')}</span><span class="st-num">{noteCount ?? '–'}</span><span class="st-label">Notes</span><span class="pill p-blue"><i class="pi">{@render ic('lock')}</i>Private notes</span></a>
 		</section>
 
-		<div class="sec"><h2><span class="sec-ic o">{@render ic('bolt')}</span>Quick Actions</h2><button type="button" class="sec-link" onclick={() => (showAllActions = !showAllActions)}>{showAllActions ? 'Show less' : 'See all'} <i>{@render ic('arrow')}</i></button></div>
-		<section class="quick">
-			<a href="/admin/forms/new" class="tile t-dark"><span class="t-ic plain">{@render ic('docPlus')}</span><span class="t-row"><b>New Form</b><i class="t-go">{@render ic('chevron')}</i></span></a>
-			<button type="button" class="tile t-green" onclick={() => (showCsv = true)}><em class="tag tag-csv">CSV</em><span class="t-ic g">{@render ic('cloudUp')}</span><span class="t-row"><b>Upload CSV</b><i class="t-go">{@render ic('chevron')}</i></span></button>
-			<a href="/admin/forms/import-quiz" class="tile t-peach"><span class="t-ic o">{@render ic('clipboard')}</span><span class="t-row"><b>Paste Quiz</b><i class="t-go">{@render ic('chevron')}</i></span></a>
-			<a href="/admin/notes/new" class="tile t-peach"><span class="t-ic o">{@render ic('pencilDoc')}</span><span class="t-row"><b>Paste Notes</b><i class="t-go">{@render ic('chevron')}</i></span></a>
-			<label class="tile t-dark" class:busy={docBusy}><em class="tag tag-docx">DOCX</em><span class="t-ic plain">{@render ic('wordDoc')}</span><span class="t-row"><b>{docBusy ? 'Reading…' : 'Word File'}</b><i class="t-go">{@render ic('chevron')}</i></span>
-				<input type="file" class="sr-only" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange={onWordFile} disabled={docBusy} />
-			</label>
-			<a href="/admin/applications" class="tile t-green"><span class="t-ic g">{@render ic('users')}</span><span class="t-row"><b>Applications</b><i class="t-go">{@render ic('chevron')}</i></span></a>
-			{#if showAllActions}
-				<a href="/admin/forms/import" class="tile t-peach"><span class="t-ic o">{@render ic('doc')}</span><span class="t-row"><b>Paste Form</b><i class="t-go">{@render ic('chevron')}</i></span></a>
-				<a href="/admin/payments" class="tile t-green"><span class="t-ic g">{@render ic('clipboard')}</span><span class="t-row"><b>Payments</b><i class="t-go">{@render ic('chevron')}</i></span></a>
-			{/if}
-		</section>
-
-		<label class="search">
-			<span class="search-ic">{@render ic('search')}</span>
-			<input type="search" placeholder="Search forms, collections, notes..." bind:value={formSearch} />
-		</label>
-
 		{#if !formSearch.trim()}
 			<div class="sec"><h2><span class="sec-ic g">{@render ic('layers')}</span>Collections</h2><button type="button" class="sec-link" onclick={() => (showAllCols = !showAllCols)}>{showAllCols ? 'Show less' : 'See all'} <i>{@render ic('arrow')}</i></button></div>
 			<div class="cols">
@@ -256,7 +235,14 @@
 					</a>
 				{/if}
 			</div>
-		{:else}
+		{/if}
+
+		<label class="search">
+			<span class="search-ic">{@render ic('search')}</span>
+			<input type="search" placeholder="Search forms, collections, notes..." bind:value={formSearch} />
+		</label>
+
+		{#if formSearch.trim()}
 			{#if shownForms.length}
 				<h2>Matching forms</h2>
 				<div class="res">
