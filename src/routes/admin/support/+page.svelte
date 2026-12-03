@@ -24,6 +24,6 @@
 	details { border-bottom: 1px solid var(--edge); } details:last-child { border-bottom: 0; }
 	summary { cursor: pointer; padding: .95rem 1rem; font-weight: 700; color: var(--ink); }
 	summary:hover { background: var(--surface-2); }
-	details[open] summary { color: #0f4a2b; } :global(html.dark) details[open] summary { color: #e6cd86; }
+	details[open] summary { color: #0b6b2f; } :global(html.dark) details[open] summary { color: #ffb26b; }
 	p { margin: 0; padding: 0 1rem 1rem; color: var(--sub); line-height: 1.5; }
 </style>

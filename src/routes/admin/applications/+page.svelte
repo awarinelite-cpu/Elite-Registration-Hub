@@ -77,8 +77,8 @@
 	.chips { display: flex; gap: .5rem; flex-wrap: wrap; margin: .8rem 0; }
 	.chip { padding: .45rem .9rem; border-radius: 9999px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); font-weight: 600; font-size: .92rem; cursor: pointer; }
 	.chip b { margin-left: .2rem; color: var(--sub); font-weight: 700; }
-	.chip.on { background: #0f4a2b; border-color: #0f4a2b; color: #fff; }
-	.chip.on b { color: #e6cd86; }
+	.chip.on { background: #0b6b2f; border-color: #0b6b2f; color: #fff; }
+	.chip.on b { color: #ffb26b; }
 	.list { overflow: hidden; border-radius: 1rem; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--card-shadow); }
 	.row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem 1rem; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--edge); }
 	.row:last-child { border-bottom: 0; }
@@ -88,8 +88,8 @@
 	.who small, .meta small { color: var(--sub); font-size: .85rem; }
 	.who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: .15rem; }
-	.meta code { font-size: .78rem; color: #0f4a2b; font-weight: 700; }
-	:global(html.dark) .meta code { color: #e6cd86; }
+	.meta code { font-size: .78rem; color: #0b6b2f; font-weight: 700; }
+	:global(html.dark) .meta code { color: #ffb26b; }
 	.st { font-style: normal; padding: .05rem .6rem; border-radius: 9999px; font-size: .78rem; font-weight: 700; text-transform: capitalize; background: #fdeccd; color: #a2640a; }
 	.st-approved, .st-done { background: #dcf3e2; color: #1a6b36; }
 	.st-rejected { background: #fde2e2; color: #c02626; }

@@ -119,12 +119,12 @@
 </main>
 
 <style>
-	.welcome { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .7rem; padding: 1.2rem 1.3rem; border-radius: 1.3rem; color: #fff; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,.07), transparent 45%), linear-gradient(150deg, #124a2b, #0a2e1b 65%, #08261a); border: 1px solid #1d5a38; box-shadow: var(--card-shadow); }
-	.welcome::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 3px; background: linear-gradient(90deg, transparent, #c9a13b 30%, #e6cd86 60%, transparent); }
+	.welcome { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .7rem; padding: 1.2rem 1.3rem; border-radius: 1.3rem; color: #fff; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,.07), transparent 45%), linear-gradient(150deg, #124a2b, #07501f 65%, #08261a); border: 1px solid #1d5a38; box-shadow: var(--card-shadow); }
+	.welcome::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 3px; background: linear-gradient(90deg, transparent, #f26a0f 30%, #ffb26b 60%, transparent); }
 	.w-hi { font-size: 1.15rem; opacity: .95; }
 	.w-name { font-size: 2rem; font-weight: 800; line-height: 1.1; }
 	.welcome p { margin: .45rem 0 0; font-size: .98rem; opacity: .92; }
-	.welcome blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.15rem; color: #e6cd86; }
+	.welcome blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.15rem; color: #ffb26b; }
 	main :global(.btn) { border-radius: 1rem; padding-top: .85rem; padding-bottom: .85rem; font-size: 1.05rem; }
 	main :global(.card) { border-radius: 1.3rem; }
 </style>

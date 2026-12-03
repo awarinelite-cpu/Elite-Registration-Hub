@@ -153,23 +153,23 @@
 <button type="button" class="out" onclick={() => signOut(auth)}>Sign out</button>
 
 <style>
-	.me { display: flex; align-items: center; gap: 1.1rem; padding: 1.2rem; border-radius: 1.2rem; color: #fff; background: linear-gradient(150deg, #124a2b, #0a2e1b); border: 1px solid #1d5a38; box-shadow: var(--card-shadow); }
+	.me { display: flex; align-items: center; gap: 1.1rem; padding: 1.2rem; border-radius: 1.2rem; color: #fff; background: linear-gradient(150deg, #124a2b, #07501f); border: 1px solid #1d5a38; box-shadow: var(--card-shadow); }
 	.av-wrap { position: relative; flex: none; }
-	.av { position: relative; display: grid; place-items: center; width: 5.6rem; height: 5.6rem; padding: 0; overflow: hidden; border-radius: 50%; border: 3px solid #c9a13b; background: rgba(255,255,255,.08); cursor: pointer; }
+	.av { position: relative; display: grid; place-items: center; width: 5.6rem; height: 5.6rem; padding: 0; overflow: hidden; border-radius: 50%; border: 3px solid #f26a0f; background: rgba(255,255,255,.08); cursor: pointer; }
 	.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-	.ini { font-size: 1.9rem; font-weight: 800; color: #e6cd86; }
+	.ini { font-size: 1.9rem; font-weight: 800; color: #ffb26b; }
 	.veil { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8, 38, 22, .72); font-weight: 700; font-size: 1rem; }
-	.cam { position: absolute; right: -.15rem; bottom: -.15rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid #0a2e1b; background: #c9a13b; color: #0a2e1b; cursor: pointer; }
+	.cam { position: absolute; right: -.15rem; bottom: -.15rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid #07501f; background: #f26a0f; color: #07501f; cursor: pointer; }
 	.who { display: flex; flex-direction: column; min-width: 0; }
 	.who b { font-size: 1.35rem; overflow-wrap: anywhere; } .who small { opacity: .85; overflow-wrap: anywhere; }
 	.tags { margin-top: .35rem; display: flex; }
-	.who em { font-style: normal; padding: .1rem .7rem; border-radius: 9999px; background: #c9a13b; color: #0a2e1b; font-size: .8rem; font-weight: 700; }
+	.who em { font-style: normal; padding: .1rem .7rem; border-radius: 9999px; background: #f26a0f; color: #07501f; font-size: .8rem; font-weight: 700; }
 	.edit { display: flex; flex-direction: column; gap: .5rem; min-width: 0; flex: 1; }
 	.name-in { width: 100%; padding: .55rem .7rem; border-radius: .7rem; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; font-size: 1.05rem; }
 	.name-in::placeholder { color: rgba(255,255,255,.6); }
 	.edit-btns { display: flex; gap: .5rem; }
 	.mini { padding: .4rem .9rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff; font-weight: 600; cursor: pointer; }
-	.mini.gold { background: #c9a13b; border-color: #c9a13b; color: #0a2e1b; }
+	.mini.gold { background: #f26a0f; border-color: #f26a0f; color: #07501f; }
 	.acts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 	.act { padding: .55rem 1rem; border-radius: 9999px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); font-weight: 600; font-size: .92rem; cursor: pointer; box-shadow: var(--card-shadow); }
 	.act:disabled, .av:disabled, .cam:disabled { opacity: .6; cursor: default; }
