@@ -106,6 +106,7 @@
 		lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 		bolt: '<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z" fill="currentColor"/>',
 		layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',
+		down: '<path d="M6 9l6 6 6-6"/>',
 		dot: '<circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/>'
 	};
 	const kindOf = (f) => (f.kind === 'quiz' || f.kind === 'survey' ? f.kind : 'registration');
@@ -117,6 +118,7 @@
 
 	let showAllActions = $state(false);
 	let showAllCols = $state(true);
+	let showRecent = $state(false);
 	const who = $derived(session.name || 'Elite User');
 	let notes = $state([]);
 	let noteCount = $state(null);
@@ -278,8 +280,12 @@
 		{/if}
 
 		{#if !formSearch.trim()}
-			<div class="sec"><h2><span class="sec-ic o">{@render ic('clock')}</span>Recent Activity</h2><a href="/admin/applications" class="sec-link">View all <i>{@render ic('arrow')}</i></a></div>
-			<section class="feed">
+			<button type="button" class="sec acc" aria-expanded={showRecent} aria-controls="recent-feed" onclick={() => (showRecent = !showRecent)}>
+				<h2><span class="sec-ic o">{@render ic('clock')}</span>Recent Activity</h2>
+				<span class="acc-chev" class:open={showRecent}>{@render ic('down')}</span>
+			</button>
+			{#if showRecent}
+			<section class="feed" id="recent-feed">
 				{#if recentLoading}<p class="empty">Loading…</p>
 				{:else if !recent.length}<p class="empty">No applications yet.</p>
 				{:else}
@@ -293,6 +299,8 @@
 					{/each}
 				{/if}
 			</section>
+			<a href="/admin/applications" class="viewall">View all applications <i>{@render ic('arrow')}</i></a>
+			{/if}
 		{/if}
 	{/if}
 </div>
@@ -372,6 +380,12 @@
 	.sec-link i { display: inline-flex; width: 1.4rem; height: 1.4rem; font-style: normal; }
 	:global(html.dark) .sec-link { color: #9fe3b8; }
 
+	.acc { width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+	.acc-chev { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: .55rem; border-radius: 50%; background: #fde3c7; color: #d35400; transition: transform .2s ease; }
+	.acc-chev.open { transform: rotate(180deg); }
+	.viewall { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .6rem; color: #0b6b2f; font-weight: 600; font-size: .95rem; text-decoration: none; }
+	.viewall i { display: inline-flex; width: 1.2rem; height: 1.2rem; font-style: normal; }
+	:global(html.dark) .viewall { color: #9fe3b8; }
 	/* quick actions */
 	.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
 	.tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; min-width: 0; min-height: 6.2rem; padding: .6rem .3rem .55rem; border-radius: 1.1rem; text-align: center; text-decoration: none; cursor: pointer; font: inherit; box-shadow: var(--shadow); }
