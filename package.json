@@ -20,7 +20,8 @@
   "dependencies": {
     "firebase": "^12.19.0",
     "firebase-admin": "^14.5.0",
-    "mammoth": "^1.13.0"
+    "mammoth": "^1.13.0",
+    "write-excel-file": "^4.1.1"
   },
   "overrides": {
     "jwks-rsa": "3.2.2"

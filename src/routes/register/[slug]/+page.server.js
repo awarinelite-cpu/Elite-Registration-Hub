@@ -1,4 +1,5 @@
 import { error, fail } from '@sveltejs/kit';
+import { notifyNewApplication } from '$lib/server/notify.js';
 import { db } from '$lib/server/firebase.js';
 import { collect, storeUploads } from '$lib/server/collect.js';
 import { hashPin, newPin, encryptPin } from '$lib/server/security.js';
@@ -74,6 +75,8 @@ export const actions = {
 			});
 			return num;
 		});
+
+		await notifyNewApplication({ number: applicationNumber, title: form.title, name: studentName(form, { data: values }), kind: form.kind });
 
 		// PIN is shown exactly once and stored only hashed (login) + encrypted (admin can re-send it).
 		const show = form.quiz?.showResult || 'answers';

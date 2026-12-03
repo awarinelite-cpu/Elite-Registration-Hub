@@ -7,6 +7,7 @@
 	import { STATUSES, studentName, joinArray, migrateFormFields, buildDetailItems, isRegistration, scoreForm } from '$lib/forms.js';
 	import ApplicationView from '$lib/ApplicationView.svelte';
 	import { downloadCsv } from '$lib/csv.js';
+	import { downloadXlsx } from '$lib/xlsx.js';
 	import { stamp } from '$lib/dateFmt.js';
 	import { downloadUrl } from '$lib/cloudinary.js';
 
@@ -66,7 +67,7 @@
 		selected = null;
 	}
 
-	function exportCsv() {
+	function exportRows() {
 		const head = ['Application No.', 'Status', 'Submitted', 'Last updated', ...(form.kind === 'quiz' ? ['Score', 'Out of', 'Percent', 'Answered', 'Mode'] : []), ...form.fields.map((f) => f.label)];
 		const rows = filtered.map((a) => [
 			a.applicationNumber,
@@ -76,8 +77,10 @@
 			...(form.kind === 'quiz' ? [a.result?.score ?? '', a.result?.total ?? '', a.result?.pct ?? '', a.result ? `${a.result.answered ?? ''}/${a.result.questions ?? ''}` : '', a.mode ?? ''] : []),
 			...form.fields.map((f) => display(f, a))
 		]);
-		downloadCsv(`${form.id}-applications.csv`, [head, ...rows]);
+		return [head, ...rows];
 	}
+	const exportCsv = () => downloadCsv(`${form.id}-applications.csv`, exportRows());
+	const exportXlsx = () => downloadXlsx(`${form.id}-applications.xlsx`, exportRows()).catch(() => alert('Could not create the Excel file.'));
 
 	let copiedId = $state('');
 
@@ -228,6 +231,7 @@
 			{#if form.kind === 'quiz'}<a class="btn-3d btn-3d-lg" href="/admin/forms/{form.id}/results">📄 Result sheet</a>{/if}
 			<a class="btn-3d-ghost btn-3d-lg" href="/admin/forms/{form.id}">Manage form</a>
 			<button class="btn-3d btn-3d-lg disabled:cursor-not-allowed disabled:opacity-50" onclick={exportCsv} disabled={!filtered.length}>Export CSV ({filtered.length})</button>
+			<button class="btn-3d btn-3d-lg disabled:cursor-not-allowed disabled:opacity-50" onclick={exportXlsx} disabled={!filtered.length}>Export Excel ({filtered.length})</button>
 		</div>
 	</div>
 

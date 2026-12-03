@@ -3,6 +3,8 @@
 	import { page } from '$app/state';
 	import { studentName } from '$lib/forms.js';
 	import { loadForms, loadAllApplications, session } from '$lib/adminSession.svelte.js';
+	import { downloadCsv } from '$lib/csv.js';
+	import { downloadXlsx } from '$lib/xlsx.js';
 
 	const GROUPS = {
 		all: { label: 'All', match: () => true },
@@ -26,6 +28,16 @@
 		return apps.filter((a) => GROUPS[group].match(a.status) && (!t || `${nameOf(a)} ${a.applicationNumber} ${formOf(a.formId)?.title || ''}`.toLowerCase().includes(t)));
 	});
 	const count = (k) => apps.filter((a) => GROUPS[k].match(a.status)).length;
+
+	function rowsOut() {
+		return [
+			['Application No.', 'Name', 'Form', 'Status', 'Submitted'],
+			...shown.map((a) => [a.applicationNumber, nameOf(a), formOf(a.formId)?.title || a.formId, a.status, a.submittedAt ? new Date(a.submittedAt).toISOString() : ''])
+		];
+	}
+	const stampName = () => `applications-${group}-${new Date().toISOString().slice(0, 10)}`;
+	const outCsv = () => downloadCsv(`${stampName()}.csv`, rowsOut());
+	const outXlsx = () => downloadXlsx(`${stampName()}.xlsx`, rowsOut()).catch(() => alert('Could not create the Excel file.'));
 
 	onMount(async () => {
 		try {
@@ -54,6 +66,10 @@
 </div>
 
 {#if error}<div class="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>{/if}
+<div class="exp">
+	<button type="button" class="chip" onclick={outCsv} disabled={!shown.length}>Export CSV ({shown.length})</button>
+	<button type="button" class="chip" onclick={outXlsx} disabled={!shown.length}>Export Excel ({shown.length})</button>
+</div>
 <div class="list">
 	{#if loading}
 		<p class="empty">Loading…</p>
@@ -79,6 +95,8 @@
 	.chip b { margin-left: .2rem; color: var(--sub); font-weight: 700; }
 	.chip.on { background: #0b6b2f; border-color: #0b6b2f; color: #fff; }
 	.chip.on b { color: #ffb26b; }
+	.exp { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 .8rem; }
+	.chip:disabled { opacity: .5; cursor: not-allowed; }
 	.list { overflow: hidden; border-radius: 1rem; background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--card-shadow); }
 	.row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem 1rem; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--edge); }
 	.row:last-child { border-bottom: 0; }
