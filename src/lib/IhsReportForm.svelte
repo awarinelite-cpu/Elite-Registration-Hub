@@ -2,7 +2,7 @@
 	import { SITE_FIELD, SHEET_FIELDS, blankReport, cleanReport, validateReport } from '$lib/ihs.js';
 
 	// onsave(report) must throw to show an error; the parent navigates away on success.
-	let { initial = null, onsave, submitLabel = 'Save report' } = $props();
+	let { initial = null, onsave, submitLabel = 'Save report', lockSite = false } = $props();
 	let values = $state({ ...blankReport(), ...(initial || {}) });
 	let error = $state('');
 	let busy = $state(false);
@@ -26,7 +26,7 @@
 	{#if error}<div class="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</div>{/if}
 	<div>
 		<label class="label text-center !text-base !font-bold" for="f-{SITE_FIELD.key}">{SITE_FIELD.label} <span class="text-red-600">*</span></label>
-		<input class="input !py-3 text-center !text-lg !font-bold" id="f-{SITE_FIELD.key}" type="text" autocomplete="off" bind:value={values[SITE_FIELD.key]} placeholder={SITE_FIELD.placeholder} required />
+		<input class="input !py-3 text-center !text-lg !font-bold" id="f-{SITE_FIELD.key}" type="text" autocomplete="off" bind:value={values[SITE_FIELD.key]} placeholder={SITE_FIELD.placeholder} readonly={lockSite} required />
 	</div>
 	<div class="grid gap-4 sm:grid-cols-2">
 		{#each SHEET_FIELDS as f, i (f.key)}
@@ -46,6 +46,6 @@
 	</div>
 	<div class="flex flex-wrap gap-2 pt-1">
 		<button class="btn flex-1" disabled={busy}>{busy ? 'Saving…' : submitLabel}</button>
-		<a class="btn-ghost" href="/ihs">Cancel</a>
+		<button type="button" class="btn-ghost" onclick={() => history.back()}>Cancel</button>
 	</div>
 </form>

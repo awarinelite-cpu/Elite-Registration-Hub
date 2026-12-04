@@ -42,7 +42,7 @@
 		busy = true;
 		try {
 			await deleteDoc(doc(firestore, 'ihsReports', id));
-			await goto('/ihs');
+			await goto(report?.siteDocId ? `/ihs/sites/${report.siteDocId}` : '/ihs');
 		} catch {
 			busy = false;
 			alert('Could not delete. Check your connection and try again.');
@@ -64,7 +64,7 @@
 	</button>
 {/snippet}
 
-<a href="/ihs" class="text-sm font-semibold text-teal-800 underline">← All reports</a>
+<a href={report?.siteDocId ? `/ihs/sites/${report.siteDocId}` : '/ihs'} class="text-sm font-semibold text-teal-800 underline">← {report?.siteName || 'Dashboard'}</a>
 
 {#if status === 'loading'}
 	<div class="py-10 text-center text-slate-500">Loading…</div>

@@ -39,6 +39,19 @@ service cloud.firestore {
         && request.resource.data.ownerId == request.auth.uid;
     }
 
+    match /ihsClusters/{id} {
+      allow read, delete: if isIhsUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isIhsUser() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isIhsUser() && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid;
+    }
+    match /ihsSites/{id} {
+      allow read, delete: if isIhsUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isIhsUser() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isIhsUser() && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid;
+    }
+
     // Students never touch Firestore directly: public form reads, submissions,
     // PIN login and edits all go through server routes (firebase-admin).
     // Main admin sees everything; a sub-admin only forms with ownerId == their uid.
